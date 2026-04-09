@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Học cùng tổ 1 - Thuyết trình & Học tập</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; color: #2c3e50; line-height: 1.6; }
+        .top-bar { background: linear-gradient(135deg, #0066cc, #0052a3); color: white; padding: 10px 0; font-size: 14px; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+        .top-bar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .contact-info span { margin-right: 20px; }
+        .contact-info i { margin-right: 6px; }
+        .auth-buttons a { color: white; text-decoration: none; margin-left: 20px; cursor: pointer; }
+        .main-header { background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); padding: 15px 0; position: sticky; top: 0; z-index: 1000; }
+        .header-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo h1 { font-size: 28px; font-weight: 800; color: #0066cc; }
+        .logo p { font-size: 12px; color: #666; }
+        .search-box { display: flex; border: 1px solid #ddd; border-radius: 30px; overflow: hidden; }
+        .search-box input { padding: 12px 20px; border: none; width: 300px; outline: none; }
+        .search-box button { background: #0066cc; border: none; padding: 0 20px; color: white; cursor: pointer; }
+        .nav-menu { background: white; border-top: 1px solid #eef2f6; border-bottom: 1px solid #eef2f6; overflow-x: auto; white-space: nowrap; }
+        .nav-links { display: inline-flex; list-style: none; gap: 8px; padding: 0 20px; }
+        .nav-links li a { display: inline-block; padding: 12px 18px; text-decoration: none; color: #333; font-weight: 500; border-radius: 6px; cursor: pointer; }
+        .nav-links li a:hover, .nav-links li a.active { background: #e6f2ff; color: #0066cc; }
+        .main-grid { display: grid; grid-template-columns: 1fr 320px; gap: 30px; margin: 40px auto; }
+        .post-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 25px; transition: 0.3s; }
+        .post-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
+        .post-image { width: 100%; height: 240px; object-fit: cover; }
+        .post-content { padding: 20px; }
+        .post-category { color: #0066cc; font-size: 13px; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .post-title { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+        .post-title a { text-decoration: none; color: #2c3e50; cursor: pointer; }
+        .post-excerpt { color: #5a6874; margin-bottom: 16px; }
+        .post-meta { display: flex; gap: 20px; font-size: 13px; color: #8e9eae; }
+        .sidebar-card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .sidebar-title { font-size: 18px; font-weight: 700; border-left: 4px solid #0066cc; padding-left: 12px; margin-bottom: 20px; }
+        .trending-item { display: flex; gap: 12px; margin-bottom: 15px; align-items: center; }
+        .trending-number { width: 30px; height: 30px; background: #eef2f6; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #0066cc; }
+        .admin-panel { background: white; border-radius: 12px; padding: 25px; margin: 20px auto; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .admin-form input, .admin-form textarea, .admin-form select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 15px; }
+        .admin-form textarea { min-height: 150px; }
+        .image-preview { margin: 10px 0; max-width: 200px; }
+        .image-preview img { max-width: 100%; border-radius: 8px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        .btn-primary { background: #0066cc; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-warning { background: #ffc107; color: #333; }
+        .btn-speech { background: #28a745; color: white; margin-right: 10px; }
+        footer { background: #1a2634; color: #a8c0d6; padding: 50px 0 20px; margin-top: 60px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid #2d3e4e; }
+        @media (max-width: 768px) { .main-grid { grid-template-columns: 1fr; } .search-box input { width: 180px; } }
+        .detail-container { background: white; border-radius: 12px; padding: 30px; margin: 40px auto; }
+        .detail-image { width: 100%; max-height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 20px; }
+        .back-btn { display: inline-block; margin-bottom: 20px; background: #eef2f6; padding: 8px 16px; border-radius: 30px; text-decoration: none; color: #0066cc; }
+        .speech-controls { margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div class="contact-info">
+            <span><i class="fas fa-phone-alt"></i> +84 834 582 577</span>
+            <span><i class="fas fa-envelope"></i> ngoquangdat@gmail.com</span>
+        </div>
+        <div class="auth-buttons">
+            <a id="adminLoginBtn"><i class="fas fa-user-shield"></i> Quản trị</a>
+            <a id="logoutAdminBtn" style="display:none;"><i class="fas fa-sign-out-alt"></i> Thoát Admin</a>
+        </div>
+    </div>
+</div>
+
+<div class="main-header">
+    <div class="container header-flex">
+        <div class="logo">
+            <h1>📚 Học cùng tổ 1</h1>
+            <p>Bài tập - Đề thi - Thuyết trình</p>
+        </div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Tìm kiếm bài học, đề thi...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+</div>
+
+<div class="nav-menu">
+    <div class="container" style="padding:0;">
+        <ul class="nav-links" id="classFilter">
+            <li><a data-class="all" class="active">Tất cả</a></li>
+            <li><a data-class="1">Lớp 1</a></li><li><a data-class="2">Lớp 2</a></li><li><a data-class="3">Lớp 3</a></li>
+            <li><a data-class="4">Lớp 4</a></li><li><a data-class="5">Lớp 5</a></li><li><a data-class="6">Lớp 6</a></li>
+            <li><a data-class="7">Lớp 7</a></li><li><a data-class="8">Lớp 8</a></li><li><a data-class="9">Lớp 9</a></li>
+            <li><a data-class="10">Lớp 10</a></li><li><a data-class="11">Lớp 11</a></li><li><a data-class="12">Lớp 12</a></li>
+        </ul>
+    </div>
+</div>
+
+<div id="appContent"></div>
+
+<footer>
+    <div class="container footer-grid">
+        <div><h3>Về chúng tôi</h3><p>Hệ thống học tập trực tuyến dành cho học sinh THPT Quảng Trị.</p></div>
+        <div><h3>Liên hệ</h3><p><i class="fas fa-map-marker-alt"></i> Trường THPT Quảng Trị</p><p><i class="fas fa-phone-alt"></i> +84 834 582 577</p><p><i class="fas fa-envelope"></i> ngoquangdat@gmail.com</p></div>
+        <div><h3>Kết nối</h3><p><i class="fab fa-facebook"></i> Facebook: Học cùng tổ 1</p><p><i class="fab fa-youtube"></i> Youtube: Học cùng tổ 1</p></div>
+    </div>
+    <div class="container copyright"><p>&copy; 2025 Học cùng tổ 1 - Trường THPT Quảng Trị.</p></div>
+</footer>
+
+<script>
+    // --- DỮ LIỆU (đã thêm 3 bài thuyết trình mẫu) ---
+    let posts = [];
+    let isAdminMode = false;
+    let currentFilterClass = 'all';
+    let currentSearchKeyword = '';
+    let speechSynth = window.speechSynthesis;
+    let currentUtterance = null;
+
+    function loadPosts() {
+        const stored = localStorage.getItem('vietjack_posts');
+        if(stored) {
+            posts = JSON.parse(stored);
+        } else {
+            posts = [
+                { id: Date.now()+1, title: "Phương pháp giải phương trình bậc hai", content: "Trong chương trình Toán 9, phương trình bậc hai là dạng toán trọng tâm. Bài viết hướng dẫn chi tiết cách giải và các dạng bài tập.", imageUrl: "https://picsum.photos/id/20/800/400", category: "Toán học", classLevel: "9", date: "2025-02-20" },
+                { id: Date.now()+2, title: "Phân tích bài thơ 'Đồng chí'", content: "Bài thơ của Chính Hữu khắc họa tình đồng chí thiêng liêng trong kháng chiến.", imageUrl: "https://picsum.photos/id/30/800/400", category: "Ngữ văn", classLevel: "9", date: "2025-02-18" },
+                { id: Date.now()+3, title: "12 thì trong tiếng Anh", content: "Tổng hợp công thức 12 thì tiếng Anh đầy đủ nhất, kèm ví dụ dễ hiểu.", imageUrl: "https://picsum.photos/id/26/800/400", category: "Tiếng Anh", classLevel: "10", date: "2025-02-15" },
+                // === BÀI MỚI VỀ THUYẾT TRÌNH ===
+                { id: Date.now()+4, title: "🎤 Thuyết trình: Biến đổi khí hậu và hành động của thanh niên", content: "Biến đổi khí hậu đang là thách thức lớn nhất của nhân loại. Nhiệt độ trái đất tăng, băng tan, thiên tai ngày càng khốc liệt. Thanh niên chúng ta cần hành động ngay: trồng cây, giảm rác thải nhựa, sử dụng năng lượng tái tạo. Mỗi hành động nhỏ đều có ý nghĩa lớn. Hãy cùng chung tay bảo vệ hành tinh xanh!", imageUrl: "https://picsum.photos/id/29/800/400", category: "Khoa học", classLevel: "10", date: "2025-03-01" },
+                { id: Date.now()+5, title: "🎤 Thuyết trình: Văn học dân gian - Kho tàng trí tuệ dân tộc", content: "Văn học dân gian bao gồm truyện cổ tích, ca dao, tục ngữ, thành ngữ... Đó là những bài học quý giá về đạo đức, lối sống và tình yêu quê hương. Qua thuyết trình này, chúng ta sẽ khám phá giá trị của các câu chuyện 'Thạch Sanh', 'Tấm Cám', và những câu ca dao về tình cảm gia đình. Văn học dân gian chính là sợi dây kết nối thế hệ.", imageUrl: "https://picsum.photos/id/12/800/400", category: "Ngữ văn", classLevel: "8", date: "2025-03-02" },
+                { id: Date.now()+6, title: "🎤 Thuyết trình: Phương pháp học tập hiệu quả cho học sinh", content: "Để học tốt, bạn cần có phương pháp: lập kế hoạch, ghi chú thông minh, ôn tập theo sơ đồ tư duy, và nghỉ ngơi hợp lý. Hãy thử kỹ thuật Pomodoro (25 phút học, 5 phút nghỉ) và tự kiểm tra thường xuyên. Thuyết trình này sẽ giúp bạn cải thiện điểm số và yêu thích việc học hơn.", imageUrl: "https://picsum.photos/id/0/800/400", category: "Kỹ năng", classLevel: "7", date: "2025-03-03" }
+            ];
+            savePosts();
+        }
+        renderApp();
+    }
+
+    function savePosts() { localStorage.setItem('vietjack_posts', JSON.stringify(posts)); renderApp(); }
+
+    function getFilteredPosts() {
+        let filtered = [...posts];
+        if(currentFilterClass !== 'all') filtered = filtered.filter(p => p.classLevel == currentFilterClass);
+        if(currentSearchKeyword.trim() !== '') {
+            let kw = currentSearchKeyword.toLowerCase();
+            filtered = filtered.filter(p => p.title.toLowerCase().includes(kw) || p.content.toLowerCase().includes(kw));
+        }
+        return filtered;
+    }
+
+    // --- SPEECH (THUYẾT TRÌNH) ---
+    function startSpeech(text) {
+        if (speechSynth.speaking) {
+            speechSynth.cancel();
+        }
+        currentUtterance = new SpeechSynthesisUtterance(text);
+        currentUtterance.lang = 'vi-VN';
+        currentUtterance.rate = 0.9;
+        currentUtterance.pitch = 1;
+        speechSynth.speak(currentUtterance);
+    }
+
+    function stopSpeech() {
+        if (speechSynth.speaking) {
+            speechSynth.cancel();
+        }
+    }
+
+    // --- RENDER TRANG CHỦ HOẶC CHI TIẾT ---
+    function renderApp() {
+        const hash = window.location.hash.substring(1);
+        if(hash.startsWith('post-')) {
+            const postId = parseInt(hash.split('-')[1]);
+            const post = posts.find(p => p.id === postId);
+            if(post) renderDetailPage(post);
+            else renderHomePage();
+        } else {
+            renderHomePage();
+        }
+    }
+
+    function renderHomePage() {
+        const filtered = getFilteredPosts();
+        const trending = [...posts].sort((a,b)=>b.id-a.id).slice(0,4);
+        const html = `
+            <div class="container main-grid">
+                <div class="posts-list">
+                    ${filtered.map(post => `
+                        <article class="post-card">
+                            <img class="post-image" src="${post.imageUrl}" onerror="this.src='https://picsum.photos/800/400'">
+                            <div class="post-content">
+                                <div class="post-category">${post.category} - Lớp ${post.classLevel}</div>
+                                <h2 class="post-title"><a href="#post-${post.id}">${escapeHtml(post.title)}</a></h2>
+                                <div class="post-excerpt">${escapeHtml(post.content.substring(0,150))}...</div>
+                                <div class="post-meta"><span><i class="far fa-calendar-alt"></i> ${post.date}</span><span><i class="far fa-eye"></i> 1,234 lượt xem</span></div>
+                            </div>
+                        </article>
+                    `).join('')}
+                    ${filtered.length === 0 ? '<div class="post-card"><div class="post-content"><p>Không có bài viết nào.</p></div></div>' : ''}
+                </div>
+                <div class="sidebar">
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title"><i class="fas fa-fire"></i> Bài viết nổi bật</h3>
+                        ${trending.map((p,idx)=>`<div class="trending-item"><div class="trending-number">${idx+1}</div><div><strong>${escapeHtml(p.title)}</strong><br><small>Lớp ${p.classLevel}</small></div></div>`).join('')}
+                    </div>
+                    <div class="sidebar-card"><h3 class="sidebar-title"><i class="fas fa-video"></i> Video bài giảng</h3><div style="background:#eef2f6; border-radius:8px; padding:40px; text-align:center;"><i class="fas fa-play-circle" style="font-size:48px; color:#0066cc;"></i><p>Khoá học chất lượng cao</p></div></div>
+                </div>
+            </div>
+            ${isAdminMode ? renderAdminPanel() : ''}
+        `;
+        document.getElementById('appContent').innerHTML = html;
+        if(isAdminMode) attachAdminEvents();
+        attachFilterEvents();
+    }
+
+    function renderDetailPage(post) {
+        const html = `
+            <div class="container detail-container">
+                <a href="#" class="back-btn" id="backHomeBtn"><i class="fas fa-arrow-left"></i> Quay lại trang chủ</a>
+                <div class="speech-controls">
+                    <button id="speechBtn" class="btn btn-speech"><i class="fas fa-volume-up"></i> 🔊 Thuyết trình</button>
+                    <button id="stopSpeechBtn" class="btn btn-warning"><i class="fas fa-stop"></i> Dừng</button>
+                </div>
+                <h1>${escapeHtml(post.title)}</h1>
+                <div class="post-category">${post.category} - Lớp ${post.classLevel} | ${post.date}</div>
+                <img class="detail-image" src="${post.imageUrl}" onerror="this.src='https://picsum.photos/800/400'">
+                <div style="font-size:18px; line-height:1.8; margin-top:20px;">${escapeHtml(post.content)}</div>
+            </div>
+        `;
+        document.getElementById('appContent').innerHTML = html;
+        document.getElementById('backHomeBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            stopSpeech();
+            window.location.hash = '';
+            renderApp();
+        });
+        document.getElementById('speechBtn')?.addEventListener('click', () => {
+            startSpeech(post.title + ". " + post.content);
+        });
+        document.getElementById('stopSpeechBtn')?.addEventListener('click', () => {
+            stopSpeech();
+        });
+    }
+
+    function renderAdminPanel() {
+        return `
+            <div class="container admin-panel">
+                <h2><i class="fas fa-user-shield"></i> Quản trị website</h2>
+                <form id="postForm" class="admin-form">
+                    <input type="hidden" id="postId">
+                    <input type="text" id="title" placeholder="Tiêu đề" required>
+                    <textarea id="content" placeholder="Nội dung" required></textarea>
+                    <input type="file" id="imageFile" accept="image/*">
+                    <input type="text" id="imageUrl" placeholder="Hoặc URL ảnh">
+                    <div class="image-preview" id="imagePreview"></div>
+                    <select id="category"><option>Toán học</option><option>Ngữ văn</option><option>Tiếng Anh</option><option>Vật lý</option><option>Hóa học</option><option>Khoa học</option><option>Kỹ năng</option></select>
+                    <select id="classLevel">${[1,2,3,4,5,6,7,8,9,10,11,12].map(l=>`<option value="${l}">Lớp ${l}</option>`).join('')}</select>
+                    <button type="submit" class="btn btn-primary">Đăng / Cập nhật</button>
+                    <button type="button" id="cancelEdit" class="btn btn-warning">Hủy</button>
+                </form>
+                <h3>Danh sách bài viết</h3>
+                <div id="adminPostsList">${posts.map(post => `
+                    <div style="border:1px solid #ddd; margin-bottom:15px; padding:15px; border-radius:8px;">
+                        <h4>${escapeHtml(post.title)}</h4>
+                        <p>Lớp ${post.classLevel} - ${post.category}</p>
+                        <button onclick="window.editPost(${post.id})" class="btn btn-warning">Sửa</button>
+                        <button onclick="window.deletePost(${post.id})" class="btn btn-danger">Xóa</button>
+                    </div>
+                `).join('')}</div>
+            </div>
+        `;
+    }
+
+    window.editPost = function(id) {
+        const post = posts.find(p => p.id === id);
+        if(post) {
+            document.getElementById('postId').value = post.id;
+            document.getElementById('title').value = post.title;
+            document.getElementById('content').value = post.content;
+            document.getElementById('imageUrl').value = post.imageUrl;
+            document.getElementById('category').value = post.category;
+            document.getElementById('classLevel').value = post.classLevel;
+            document.getElementById('imagePreview').innerHTML = `<img src="${post.imageUrl}" style="max-width:100%;">`;
+            window.scrollTo(0,0);
+        }
+    };
+    window.deletePost = function(id) {
+        if(confirm('Xóa bài viết?')) { posts = posts.filter(p => p.id !== id); savePosts(); if(isAdminMode) renderApp(); }
+    };
+
+    function attachAdminEvents() {
+        const form = document.getElementById('postForm');
+        if(form) {
+            form.onsubmit = (e) => {
+                e.preventDefault();
+                const id = document.getElementById('postId').value;
+                const title = document.getElementById('title').value;
+                const content = document.getElementById('content').value;
+                let imageUrl = document.getElementById('imageUrl').value;
+                const category = document.getElementById('category').value;
+                const classLevel = document.getElementById('classLevel').value;
+                if(!imageUrl) imageUrl = 'https://picsum.photos/800/400';
+                if(id) {
+                    const index = posts.findIndex(p => p.id == id);
+                    if(index !== -1) posts[index] = {...posts[index], title, content, imageUrl, category, classLevel, date: new Date().toISOString().slice(0,10)};
+     
